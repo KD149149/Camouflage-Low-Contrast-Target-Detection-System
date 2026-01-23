@@ -1,121 +1,16 @@
-# import cv2
-# import numpy as np
-# import pandas as pd
-# import os
-# from datetime import datetime
-# import tkinter as tk
-# from tkinter import simpledialog
-#
-# # ==============================
-# # Popup Menu for Source Selection
-# # ==============================
-# def select_source():
-#     root = tk.Tk()
-#     root.withdraw()
-#
-#     choice = simpledialog.askinteger(
-#         "Video Source Selection",
-#         "Choose Source:\n1 - Laptop Camera\n2 - IP Camera\n3 - Video from Folder"
-#     )
-#     return choice
-#
-# choice = select_source()
-#
-# if choice == 1:
-#     cap = cv2.VideoCapture(0)
-#
-# elif choice == 2:
-#     ip_url = input("Enter IP Camera URL (RTSP/HTTP): ")
-#     cap = cv2.VideoCapture(ip_url)
-#
-# elif choice == 3:
-#     video_path = input("Enter video file name (must be in same folder): ")
-#     cap = cv2.VideoCapture(video_path)
-#
-# else:
-#     print("Invalid selection")
-#     exit()
-#
-# # ==============================
-# # Output Setup
-# # ==============================
-# date_folder = datetime.now().strftime("%Y-%m-%d")
-# os.makedirs(date_folder, exist_ok=True)
-#
-# video_name = f"{date_folder}/recording_{datetime.now().strftime('%H-%M-%S')}.avi"
-# excel_name = f"{date_folder}/detection_report.xlsx"
-#
-# fourcc = cv2.VideoWriter_fourcc(*"XVID")
-# ret, frame = cap.read()
-# h, w = frame.shape[:2]
-# out = cv2.VideoWriter(video_name, fourcc, 20.0, (w, h))
-#
-# # Excel log
-# log_data = []
-#
-# # Background Subtractor
-# bg_subtractor = cv2.createBackgroundSubtractorMOG2(history=500, varThreshold=16)
-#
-# # CLAHE for low contrast enhancement
-# clahe = cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8,8))
-#
-# # ==============================
-# # Processing Loop
-# # ==============================
-# while cap.isOpened():
-#     ret, frame = cap.read()
-#     if not ret:
-#         break
-#
-#     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-#     enhanced = clahe.apply(gray)
-#
-#     fg_mask = bg_subtractor.apply(enhanced)
-#     fg_mask = cv2.medianBlur(fg_mask, 5)
-#
-#     edges = cv2.Canny(enhanced, 50, 150)
-#     combined = cv2.bitwise_and(fg_mask, edges)
-#
-#     contours, _ = cv2.findContours(combined, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-#
-#     for cnt in contours:
-#         area = cv2.contourArea(cnt)
-#         if area > 500:
-#             x, y, w_box, h_box = cv2.boundingRect(cnt)
-#             cv2.rectangle(frame, (x,y), (x+w_box,y+h_box), (0,0,255), 2)
-#             cv2.putText(frame, "Low-Contrast Target",
-#                         (x, y-5), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0,0,255), 1)
-#
-#             log_data.append({
-#                 "Date": datetime.now().strftime("%Y-%m-%d"),
-#                 "Time": datetime.now().strftime("%H:%M:%S"),
-#                 "Area": int(area),
-#                 "X": x,
-#                 "Y": y,
-#                 "Width": w_box,
-#                 "Height": h_box
-#             })
-#
-#     out.write(frame)
-#     cv2.imshow("Camouflage & Target Detection", frame)
-#
-#     if cv2.waitKey(1) & 0xFF == ord('q'):
-#         break
-#
-# # ==============================
-# # Save Report & Cleanup
-# # ==============================
-# cap.release()
-# out.release()
-# cv2.destroyAllWindows()
-#
-# df = pd.DataFrame(log_data)
-# df.to_excel(excel_name, index=False)
-#
-# print("Processing completed successfully.")
-# print(f"Video saved at: {video_name}")
-# print(f"Excel report saved at: {excel_name}")
+"""
+Perimeter Intrusion Detection System (PIDS)
+------------------------------------------
+Code by: Kajal Dadas
+Contact: kajaldadas149@gmail.com
 
+Description:
+AI-ready perimeter surveillance system with optical + thermal
+decision cockpit, intrusion detection, and operator support UI.
+
+Note:
+This codebase is designed for demo, pilot, and scalable deployment.
+"""
 import cv2
 import numpy as np
 import pandas as pd
